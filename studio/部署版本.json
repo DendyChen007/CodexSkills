@@ -1,0 +1,29 @@
+{
+  "studio": "V1.1",
+  "source": "V1.0 本机独立部署",
+  "os": "Windows 10 Pro 22H2 x64",
+  "python": "3.12.16",
+  "cli": "0.180.0-alpha.5.1",
+  "model": "gpt-6.3-astra",
+  "acceptance": {
+    "workers": 2,
+    "STUDIO_EFFORT": "low",
+    "timeout_seconds": 210,
+    "proxy": "Windows 本机回环代理，按进程读取"
+  },
+  "dependencies": {
+    "ezdxf": "1.4.5",
+    "fonttools": "4.69.1",
+    "pyparsing": "3.3.4",
+    "openpyxl": "3.1.5",
+    "Pillow": "13.0.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2"
+  },
+  "apps": {
+    "浩辰CAD 2020": "20.2.0.1",
+    "SketchUp Pro 2022": "22.0.316",
+    "WPS Office": "12.1.0.30321"
+  },
+  "scope": "验收归档，依赖库与用户凭据不随包分发"
+}

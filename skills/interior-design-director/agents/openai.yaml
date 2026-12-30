@@ -1,0 +1,13 @@
+interface:
+  display_name: 装修 AI 设计总监
+  short_description: 装修设计需求分析、方案策划、跨专业任务派单与成果审核
+  default_prompt: 使用 $interior-design-director 分析我的装修设计任务并生成 Codex 可执行派单文件。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

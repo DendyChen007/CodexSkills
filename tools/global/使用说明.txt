@@ -1,0 +1,8 @@
+Windows 用户级安装器 | 仅当前用户，不使用管理员权限
+解压到可写目录，双击 Install.cmd。安装器使用本机检测报告中的 Codex Python 路径。
+仅从 GitHub 联网读取 vercel-labs/skills 和 mattpocock/skills 的 Markdown 内容，mattpocock/skills 使用已验收的提交，忽略上游 agents/openai.yaml 并生成本地策略，Vercel 使用运行时 main 对应提交，记录版本。程序不运行仓库脚本，不安装 npm 包，不修改系统安全设置。没有预先下载上游内容，需能访问 api.github.com 和 raw.githubusercontent.com。
+写入 %USERPROFILE%\.agents\skills 下四个目录。已有同名用户技能保留原状，项目技能不改动。同名项目技能可能重复显示。失败可重试。
+find-skills 仅搜索，新增软件或技能前要求确认。tdd 仅匹配程序开发、测试和修复。grill-me 与 grilling 使用显式调用，前者通过读取同级技能适配 Codex。行为指令并非操作系统权限控制。
+若需先审查，在本地 Codex 打开解压文件夹，让它先查看 install.py 及两仓库的对应技能说明、外部依赖和安全风险，再运行安装。安装器自动检查文件类型、名称和大小，但不会对远程指令进行语义安全审计。
+在新对话输入 $ 检查四个名称。用 $grill-me 访谈我的客厅改造需求，验证能否启动提问；用 $find-skills 查找 CAD 技能但不安装；用 $tdd 为一个空白示例项目写简单单元测试。不要用真实客户资料试运行。
+如需撤回，只把安装报告中“已写入并回读”的目录移出用户技能目录，保留原有同名项。

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "title": "装修设计项目 · 全链路任务计划（模板）",
+  "tasks": [
+    {
+      "id": "concept",
+      "role": "design-director",
+      "mode": "agent",
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "concept.md",
+        "space_schedule.csv",
+        "assumptions.md"
+      ],
+      "instruction": "基于 brief.md 与用户提供资料，梳理需求、空间功能、概念布局、材质方向、资料缺口和需确认清单；房间及材料使用稳定 ID。若没有实测尺寸，只提出概念，不写虚构尺寸。",
+      "approval_required": true
+    },
+    {
+      "id": "visual",
+      "role": "design-visualization",
+      "mode": "agent",
+      "depends_on": [
+        "concept"
+      ],
+      "inputs": [],
+      "outputs": [
+        "image_brief.md",
+        "material_schedule.csv"
+      ],
+      "instruction": "按批准方案输出每空间效果图生成任务、真实图片需求、材料/色彩编号及参考方向；如需生图，供 ChatGPT 生成及人工选择。不要将文字伪装成渲染图。",
+      "approval_required": false
+    },
+    {
+      "id": "cad",
+      "role": "gstarcad-drafting",
+      "mode": "agent",
+      "depends_on": [
+        "concept"
+      ],
+      "inputs": [],
+      "outputs": [
+        "layout.dxf",
+        "draw_layout.lsp",
+        "cad_notes.md"
+      ],
+      "instruction": "使用确认尺寸、源底图和已批准任务书绘制布局草案并编写浩辰 CAD 2020 兼容 LISP；提供打开/核验步骤。没有可靠几何数据时停止，不编造平面。",
+      "approval_required": false
+    },
+    {
+      "id": "cad_verified",
+      "role": "gstarcad-drafting",
+      "mode": "manual",
+      "depends_on": [
+        "cad"
+      ],
+      "inputs": [],
+      "outputs": [
+        "layout.dwg",
+        "layout_review.md",
+        "layout.png",
+        "verified_geometry.csv"
+      ],
+      "instruction": "在浩辰 CAD 打开并核验草图单位、房间尺寸、图层、轴线、门窗及实际绘图；实际另存 DWG、导出/截取可读图及经确认房间/几何量表。放入文件后核验并 approve。",
+      "approval_required": false
+    },
+    {
+      "id": "model",
+      "role": "sketchup-modeling",
+      "mode": "agent",
+      "depends_on": [
+        "concept",
+        "cad_verified"
+      ],
+      "inputs": [],
+      "outputs": [
+        "build_model.rb",
+        "model_notes.md"
+      ],
+      "instruction": "基于 CAD 核验记录和几何量表编写 Ruby 建模脚本，尊重用户层高和结构约束。配合 SketchUp 打开空白模型后执行，不自称已产出 SKP。",
+      "approval_required": false
+    },
+    {
+      "id": "model_verified",
+      "role": "sketchup-modeling",
+      "mode": "manual",
+      "depends_on": [
+        "model"
+      ],
+      "inputs": [],
+      "outputs": [
+        "model.skp",
+        "model_review.md",
+        "model_view.png"
+      ],
+      "instruction": "在本机 SketchUp 按说明运行 Ruby、核对模型与 CAD、实际保存 SKP 并导出视图。仅提交真实结果。",
+      "approval_required": false
+    },
+    {
+      "id": "images",
+      "role": "design-visualization",
+      "mode": "manual",
+      "depends_on": [
+        "visual",
+        "model_verified"
+      ],
+      "inputs": [],
+      "outputs": [
+        "concept_view.png",
+        "image_review.md"
+      ],
+      "instruction": "依据视觉任务和核验模型，在 ChatGPT 或合法图片/渲染软件完成意向图，人工选择并标注概念/实景/渲染及来源、空间和版本。",
+      "approval_required": false
+    },
+    {
+      "id": "cost",
+      "role": "engineering-excel",
+      "mode": "agent",
+      "depends_on": [
+        "concept",
+        "cad_verified",
+        "visual"
+      ],
+      "inputs": [],
+      "outputs": [
+        "engineering_quantities.xlsx",
+        "quantity_notes.md"
+      ],
+      "instruction": "按已核实实际尺寸和材料表制作工程量及材料清单，未提供单价的不报价，公式可编辑，说明量算基准与缺项。",
+      "approval_required": false
+    },
+    {
+      "id": "word",
+      "role": "design-documentation",
+      "mode": "agent",
+      "depends_on": [
+        "concept",
+        "cad_verified",
+        "model_verified",
+        "visual",
+        "images",
+        "cost"
+      ],
+      "inputs": [],
+      "outputs": [
+        "design_description.docx"
+      ],
+      "instruction": "整理设计说明、平面与模型预览、材料、工程量来源以及需要最终专业审核的事项；不得编造施工规范结论。",
+      "approval_required": false
+    },
+    {
+      "id": "ppt",
+      "role": "design-presentation",
+      "mode": "agent",
+      "depends_on": [
+        "concept",
+        "cad_verified",
+        "model_verified",
+        "visual",
+        "images",
+        "cost"
+      ],
+      "inputs": [],
+      "outputs": [
+        "design_proposal.pptx"
+      ],
+      "instruction": "生成装修设计汇报 PPT：客户目标、意向、实测核验平面、动线、SU模型视角、材料、效果图、工程量与待确认信息；可编辑，检验版式。",
+      "approval_required": false
+    },
+    {
+      "id": "qa",
+      "role": "design-quality-check",
+      "mode": "agent",
+      "depends_on": [
+        "concept",
+        "cad_verified",
+        "model_verified",
+        "images",
+        "cost",
+        "word",
+        "ppt"
+      ],
+      "inputs": [],
+      "outputs": [
+        "quality_report.md"
+      ],
+      "instruction": "检查交付件打开性、尺寸与房间/材料编号一致性、图纸版本、预算公式、图片来源、设计风险和待专业复核事项。列出阻塞项，不自动宣称施工合规；提交给负责人最终验收。",
+      "approval_required": true
+    }
+  ]
+}

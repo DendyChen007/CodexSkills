@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "title": "本机 Codex 多任务真实启动测试（无项目数据）",
+  "tasks": [
+    {
+      "id": "check_a",
+      "role": "design-director",
+      "mode": "agent",
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "a.txt"
+      ],
+      "instruction": "执行简单无敏感数据测试，创建 outputs/a.txt，写 A ready。",
+      "approval_required": false
+    },
+    {
+      "id": "check_b",
+      "role": "design-director",
+      "mode": "agent",
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "b.txt"
+      ],
+      "instruction": "执行简单无敏感数据测试，创建 outputs/b.txt，写 B ready。",
+      "approval_required": false
+    },
+    {
+      "id": "check_join",
+      "role": "design-director",
+      "mode": "agent",
+      "depends_on": [
+        "check_a",
+        "check_b"
+      ],
+      "inputs": [],
+      "outputs": [
+        "summary.txt"
+      ],
+      "instruction": "读取实际收到的两份前置文件，将内容整理到 outputs/summary.txt。",
+      "approval_required": false
+    }
+  ]
+}
